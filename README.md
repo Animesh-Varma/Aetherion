@@ -31,8 +31,8 @@ It starts with a small core and is built around a plugin runtime and SDK so the 
 The app doesn't ship with any plugins built in. Three are listed on the Hub right now:
 
 - **Profile Viewer** — look up a username and open the profile inside Aetherion, including private accounts you already see as a mutual follower.
-- **Set Note** — a composer for your short status: text, music, location, a GIF, styles, audience and comments.
-- **Euterpe** — keep your status in sync with what you're listening to, with optional matched music and an idle state when nothing is playing.
+- **Set Note** — compose a Note with text, music, location, a GIF, styles, audience and comments.
+- **Euterpe** — share what you're listening to as your Note, with optional matched music and an idle Note for when nothing is playing.
 
 The core is deliberately conservative about what it writes: actions only happen through plugins you install and approve.
 
