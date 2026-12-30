@@ -2,7 +2,7 @@
 
 # Aetherion
 
-**An independent, local-first Android client for Instagram Notes and profiles, built to grow through plugins.**
+**An independent, local-first Android client for Instagram, built to grow through plugins.**
 
 [Download](https://github.com/Animesh-Varma/Aetherion-app/releases/latest) · [App](https://github.com/Animesh-Varma/Aetherion-app) · [SDK](https://github.com/Animesh-Varma/Aetherion-SDK) · [Hub](https://github.com/Animesh-Varma/Aetherion-hub)
 
@@ -16,26 +16,25 @@ Contact: <animesh_varma@protonmail.com>
 
 ## What this is
 
-Aetherion is a small Android app I'm building in the open. It talks to Instagram straight from your phone and keeps your session on the device. There's no Aetherion account, no cloud backend and nothing sitting between you and the app.
+Aetherion is a small Android client for Instagram that I'm building in the open. It talks to Instagram straight from your phone and keeps your session on the device. There's no Aetherion account, no cloud backend and nothing sitting between you and the app.
 
-Notes and profiles are where it starts, but the plan is bigger than that. The app is built around a plugin runtime and SDK so more of what you can do on Instagram can be added over time without making the core harder to trust or use. The [SDK availability page](https://animesh-varma.github.io/Aetherion-SDK/) tracks what is live-verified today and what is planned next.
+It starts with a small core and is built around a plugin runtime and SDK so the rest of the client can be added over time without making the app harder to trust or use. This isn't meant to stay a narrow slice of Instagram — the pieces are there to keep growing. The [SDK availability page](https://animesh-varma.github.io/Aetherion-SDK/) tracks what is live-verified today and what is planned next.
 
 ## What you can do today
 
-- **Your profile** — see your signed-in account summary and connection state in the Profile tab.
-- **Notes, through plugins** — compose a Note with text, styles or colours, music, a location, a GIF, an audience and comments using Set Note. Euterpe can also update your Note from what you're listening to.
+- **Your account** — see your signed-in profile summary and connection state in the Profile tab.
 - **Plugins from the Hub** — browse the [Aetherion Hub](https://animesh-varma.github.io/Aetherion-hub/), read what a plugin does and what permissions it asks for, then install it with explicit consent.
 - **Bring your own plugin** — add a local `.py` plugin from the app. It's marked **Unofficial** and won't update through the Hub.
-- **Logs and note history** — the Logs tab shows plugin activity and host steps, and keeps a private on-device history of recent Note changes you can copy with **Copy notes** (last 100 writes; cleared with app data).
+- **Logs and history** — the Logs tab shows plugin activity and host steps, and keeps a private on-device history of recent writes you can copy (last 100; cleared with app data).
 - **Preview demo UI** — just want a look around first? Open the app and choose this to browse the screens with demo data, offline.
 
 The app doesn't ship with any plugins built in. Three are listed on the Hub right now:
 
 - **Profile Viewer** — look up a username and open the profile inside Aetherion, including private accounts you already see as a mutual follower.
-- **Set Note** — compose a Note with text, music, location, a GIF, styles, audience and comments.
-- **Euterpe** — share what you're listening to as your Note, with optional matched music and an idle Note for when nothing is playing.
+- **Set Note** — a composer for your short status: text, music, location, a GIF, styles, audience and comments.
+- **Euterpe** — keep your status in sync with what you're listening to, with optional matched music and an idle state when nothing is playing.
 
-At v0.0.1, Notes are the only thing Aetherion writes — it doesn't send DMs, follow people, or post stories.
+The core is deliberately conservative about what it writes: actions only happen through plugins you install and approve.
 
 ## Try it
 
@@ -56,7 +55,7 @@ This repo is the front door. The actual code lives in three places:
 
 | Repository | What it contains |
 |---|---|
-| [Aetherion-app](https://github.com/Animesh-Varma/Aetherion-app) | The Android app: profile screen, Notes write path, plugin runtime, logs and note history. |
+| [Aetherion-app](https://github.com/Animesh-Varma/Aetherion-app) | The Android client: profile screen, write path, plugin runtime, logs and history. |
 | [Aetherion-SDK](https://github.com/Animesh-Varma/Aetherion-SDK) | The Python SDK, plugin contract, UI schema, local plugin tools and daily availability reports. |
 | [Aetherion-hub](https://github.com/Animesh-Varma/Aetherion-hub) | Plugin manifests, bundles, READMEs, logos and the static [Hub storefront](https://animesh-varma.github.io/Aetherion-hub/). |
 
@@ -74,7 +73,7 @@ To list a plugin on the Hub, use the [Submit a plugin](https://forms.gle/kAtqbz2
 
 ## Daily availability check
 
-The six currently live-verified SDK items are re-checked daily. The workflow dispatches the check to a private Realme 7 checker and publishes sanitized results on the [SDK availability page](https://animesh-varma.github.io/Aetherion-SDK/) and in the [reports](https://github.com/Animesh-Varma/Aetherion-SDK/tree/master/reports). A failed check, failed sign-in or unreachable device never marks items broken or replaces the last good report; it sends a failure alert instead.
+The six currently live-verified SDK items are re-checked daily. The workflow dispatches the check to a private Realme 7 checker and publishes sanitized results on the SDK availability page and in the reports. A failed check, failed sign-in or unreachable device never marks items broken or replaces the last good report; it sends a failure alert instead.
 
 ## Privacy and limits
 
@@ -82,7 +81,7 @@ The six currently live-verified SDK items are re-checked daily. The workflow dis
 - Plugin secrets are encrypted with Android Keystore, removed when you disable or uninstall the plugin, and the Logs tab hides sensitive values.
 - **Only install plugins you trust.** Plugins run in a restricted in-process Python sandbox (AST validation and runtime allowlists), not as separate OS processes. **Reviewed** on the Hub means the plugin is looked over and listed by the maintainer — it is not a security audit.
 - Background auto-sync is experimental and subject to Android battery and background limits.
-- Euterpe's on-by-default Last.fm fallback reads a volunteer community feed (`lfm.xiffy.nl`), not an official Last.fm API, so it can lag or go offline. Local now-playing requires audible music and switches to the idle Note two minutes after playback stops.
+- Euterpe's on-by-default Last.fm fallback reads a volunteer community feed (`lfm.xiffy.nl`), not an official Last.fm API, so it can lag or go offline. Local now-playing requires audible music and switches to the idle state two minutes after playback stops.
 - The platform's terms and underlying protocol can change. This is an early preview, so keep a backup of anything important and use an account you can afford to test with.
 
 ## Contact and feedback
