@@ -1,13 +1,13 @@
 # AETHERION
 
-**An independent, local-first Android client for Instagram, built to grow through plugins.**
+**Open-source, local-first Instagram client for Android.**
 
 ![Version](https://img.shields.io/badge/Version-v0.0.1%20Preview-blue?style=flat-square)
 ![License: GPL v3](https://img.shields.io/badge/License-GPLv3-green.svg?style=flat-square)
 
-Aetherion is a small Android client for Instagram that I'm building in the open. It talks to Instagram straight from your phone and keeps your session on the device — there's no Aetherion account, no cloud backend, and no server sitting between you and the app.
+Aetherion is a small Android client for Instagram, built in the open. It talks to Instagram straight from your phone and keeps your session on the device — there's no Aetherion account, no cloud backend, and no server sitting between you and the app.
 
-I'm starting small, but this isn't meant to stay a narrow slice of Instagram. The app is built around a plugin runtime and SDK so more of the client can be added over time without making the core harder to trust or use.
+The project starts small, but this isn't meant to stay a narrow slice of Instagram. The app is built around a plugin runtime and SDK so more of the client can be added over time without making the core harder to trust or use.
 
 > [!NOTE]
 > **Status:** public **v0.0.1 (Hedgehog)** preview. Expect rough edges while it's early. Use accounts and devices you control, and follow the platform's terms.
@@ -57,7 +57,7 @@ The app doesn't ship with any plugins built in. Open **Plugins → Hub** in the 
 
 You can also add a local `.py` plugin yourself from the app with **Add plugin**. Local plugins are marked **Unofficial** and won't update through the Hub.
 
-To build a plugin, start with the [Aetherion-SDK README](https://github.com/Animesh-Varma/Aetherion-SDK#readme) and try the example check:
+To build a plugin, start with the [Aetherion-SDK README](https://github.com/Animesh-Varma/Aetherion-SDK#readme). From an SDK checkout, try the example check:
 
 ```bash
 PYTHONPATH=src python -m aetherion.plugin_tools check examples/plugins
@@ -67,7 +67,7 @@ To list a plugin on the Hub, use the [Submit a plugin](https://forms.gle/kAtqbz2
 
 ---
 
-## Daily availability check
+## Daily availability
 
 The six currently live-verified SDK items are re-checked daily. The workflow dispatches the check to a private Realme 7 checker and publishes sanitized results on the [SDK availability page](https://animesh-varma.github.io/Aetherion-SDK/) and in the [reports](https://github.com/Animesh-Varma/Aetherion-SDK/tree/master/reports). A failed check, failed sign-in or unreachable device never marks items broken or replaces the last good report; it sends a failure alert instead.
 
@@ -81,12 +81,6 @@ The six currently live-verified SDK items are re-checked daily. The workflow dis
 - Background auto-sync is experimental and subject to Android battery and background limits.
 - Euterpe's on-by-default Last.fm fallback reads a volunteer community feed (`lfm.xiffy.nl`), not an official Last.fm API, so it can lag or go offline. Local now-playing requires audible music and switches to the idle Note two minutes after playback stops.
 - The platform's terms and underlying protocol can change. This is an early preview, so keep a backup of anything important and use an account you can afford to test with.
-
----
-
-## License
-
-Copyright (C) 2026 Animesh Varma. Aetherion is licensed under **GPL-3.0-or-later** — see the `LICENSE` file in each repository. Aetherion-app also includes third-party components; see its `THIRD-PARTY-NOTICES.md`.
 
 ---
 
