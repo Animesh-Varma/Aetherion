@@ -55,31 +55,24 @@ The app doesn't ship with any plugins built in. Open **Plugins → Hub** in the 
 - **Set Note** — compose a Note with text, music, location, a GIF, styles, audience and comments.
 - **Euterpe** — share what you're listening to as your Note, with optional matched music and an idle Note for when nothing is playing.
 
-You can also add a local `.py` plugin yourself from the app with **Add plugin**. Local plugins are marked **Unofficial** and won't update through the Hub.
+You can also add a local `.py` plugin yourself from the app with **Add plugin**. Local plugins are marked **Unofficial** and won't update through the Hub (obvisly since we dont have the source :/)
 
-To build a plugin, start with the [Aetherion-SDK README](https://github.com/Animesh-Varma/Aetherion-SDK#readme). From an SDK checkout, try the example check:
-
-```bash
-PYTHONPATH=src python -m aetherion.plugin_tools check examples/plugins
-```
-
-To list a plugin on the Hub, use the [Submit a plugin](https://forms.gle/kAtqbz25WWVU88Vt9) form. To report a listed plugin, use [Report a plugin](https://forms.gle/ciwifu6R62FmUgBB7).
+To build a plugin, start with the [Aetherion-SDK README](https://github.com/Animesh-Varma/Aetherion-SDK#readme).
+To list a plugin on the Hub, create a pull request to [Aetherion-SDK](https://github.com/Animesh-Varma/Aetherion-SDK) (prefered) or use the [Submit a plugin](https://forms.gle/kAtqbz25WWVU88Vt9) form. To report a listed plugin, use [Report a plugin](https://forms.gle/ciwifu6R62FmUgBB7).
 
 ---
 
 ## Daily availability
 
-The six currently live-verified SDK items are re-checked daily. The workflow dispatches the check to a private Realme 7 checker and publishes sanitized results on the [SDK availability page](https://animesh-varma.github.io/Aetherion-SDK/) and in the [reports](https://github.com/Animesh-Varma/Aetherion-SDK/tree/master/reports). A failed check, failed sign-in or unreachable device never marks items broken or replaces the last good report; it sends a failure alert instead.
+The live-verified SDK items are re-checked daily. The workflow dispatches the check to a private device checker and publishes sanitized results on the [SDK availability page](https://animesh-varma.github.io/Aetherion-SDK/) and in the [reports](https://github.com/Animesh-Varma/Aetherion-SDK/tree/master/reports). An outdated or skipped check likely means the device was unreachable and the checks could not be made; rest assured, it sends an alert to maintainers to check the issue.
 
 ---
 
-## Privacy and limits
+## Privacy, limits and suggestions
 
 - Your session, device keys and settings stay on your phone. There is no Aetherion server collecting them.
 - Plugin secrets are encrypted with Android Keystore, removed when you disable or uninstall the plugin, and the Logs tab hides sensitive values.
 - **Only install plugins you trust.** Plugins run in a restricted in-process Python sandbox (AST validation and runtime allowlists), not as separate OS processes. **Reviewed** on the Hub means the plugin is looked over and listed by the maintainer — it is not a security audit.
-- Background auto-sync is experimental and subject to Android battery and background limits.
-- Euterpe's on-by-default Last.fm fallback reads a volunteer community feed (`lfm.xiffy.nl`), not an official Last.fm API, so it can lag or go offline. Local now-playing requires audible music and switches to the idle Note two minutes after playback stops.
 - The platform's terms and underlying protocol can change. This is an early preview, so keep a backup of anything important and use an account you can afford to test with.
 
 ---
@@ -90,4 +83,4 @@ If you have questions, ideas, or want to help:
 
 Email: `animesh_varma@protonmail.com`
 
-**Note:** I am a high school student building this project in my spare time. This is my first real attempt at a local-first Instagram client and plugin ecosystem, so it's an ongoing learning process — there will be mistakes and rough edges. Contributors, pull requests, plugin ideas and general advice are always more than welcome!
+**Note:** I am a high school student building this project in my spare time. This is my first real attempt at a client and plugin ecosystem, so it's an ongoing learning process — there will be mistakes and rough edges. Contributors, pull requests, plugin ideas and general advice are always more than welcome!
