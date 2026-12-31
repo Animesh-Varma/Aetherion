@@ -5,9 +5,9 @@
 ![Version](https://img.shields.io/badge/Version-v0.0.1%20Preview-blue?style=flat-square)
 ![License: GPL v3](https://img.shields.io/badge/License-GPLv3-green.svg?style=flat-square)
 
-Aetherion is a small Android client for Instagram, built in the open. It talks to Instagram straight from your phone and keeps your session on the device — there's no Aetherion account, no cloud backend, and no server sitting between you and the app.
+Aetherion is an Android client for Instagram, built in the open. It talks to Instagram straight from your phone and keeps your session on the device — there's no Aetherion account, no cloud backend, and no server sitting between you and the app.
 
-The project starts small, but this isn't meant to stay a narrow slice of Instagram. The app is built around a plugin runtime and SDK so more of the client can be added over time without making the core harder to trust or use.
+The project starts with a focused core, but this isn't meant to stay a narrow slice of Instagram. The app is built around a plugin runtime and SDK so more of the client can be added over time without making the core harder to trust or use.
 
 > [!NOTE]
 > **Status:** public **v0.0.1 (Hedgehog)** preview. Expect rough edges while it's early. Use accounts and devices you control, and follow the platform's terms.
@@ -15,6 +15,18 @@ The project starts small, but this isn't meant to stay a narrow slice of Instagr
 > **2FA:** accounts with two-factor authentication are not currently supported.
 >
 > Aetherion is an independent project, not affiliated with, authorized by, or endorsed by Meta Platforms, Inc. or Instagram. Instagram is a trademark of its owner. This is an unofficial client for personal use, provided as-is and at your own risk.
+
+---
+
+## Repositories
+
+This repo is the front door. The actual code lives in three places:
+
+| Repository | What it contains |
+|---|---|
+| [Aetherion-app](https://github.com/Animesh-Varma/Aetherion-app) | The Android client: profile screen, write path, plugin runtime, logs and history. |
+| [Aetherion-SDK](https://github.com/Animesh-Varma/Aetherion-SDK) | The Python SDK, plugin contract, UI schema, local plugin tools and daily availability reports. |
+| [Aetherion-hub](https://github.com/Animesh-Varma/Aetherion-hub) | Plugin manifests, bundles, READMEs, logos and the static [Hub storefront](https://animesh-varma.github.io/Aetherion-hub/). |
 
 ---
 
@@ -35,30 +47,13 @@ The project starts small, but this isn't meant to stay a narrow slice of Instagr
 
 ---
 
-## Repositories
-
-This repo is the front door. The actual code lives in three places:
-
-| Repository | What it contains |
-|---|---|
-| [Aetherion-app](https://github.com/Animesh-Varma/Aetherion-app) | The Android client: profile screen, write path, plugin runtime, logs and history. |
-| [Aetherion-SDK](https://github.com/Animesh-Varma/Aetherion-SDK) | The Python SDK, plugin contract, UI schema, local plugin tools and daily availability reports. |
-| [Aetherion-hub](https://github.com/Animesh-Varma/Aetherion-hub) | Plugin manifests, bundles, READMEs, logos and the static [Hub storefront](https://animesh-varma.github.io/Aetherion-hub/). |
-
----
-
 ## Plugins
 
-The app doesn't ship with any plugins built in. Open **Plugins → Hub** in the app to browse what's listed on the Aetherion Hub, read what a plugin does and what permissions it asks for, then install it with explicit consent. Three plugins are listed right now:
+The app ships with no plugins built in. Open **Plugins → Hub** in the app to browse what's listed on the Aetherion Hub, read what a plugin does and what permissions it asks for, then install it with explicit consent.
 
-- **Profile Viewer** — look up a username and open the profile inside Aetherion, including private accounts you already see as a mutual follower.
-- **Set Note** — compose a Note with text, music, location, a GIF, styles, audience and comments.
-- **Euterpe** — share what you're listening to as your Note, with optional matched music and an idle Note for when nothing is playing.
+You can also add a local `.py` plugin yourself from the app with **Add plugin**. Local plugins are marked **Unofficial** and won't update through the Hub (the Hub doesn't have their source).
 
-You can also add a local `.py` plugin yourself from the app with **Add plugin**. Local plugins are marked **Unofficial** and won't update through the Hub (obvisly since we dont have the source :/)
-
-To build a plugin, start with the [Aetherion-SDK README](https://github.com/Animesh-Varma/Aetherion-SDK#readme).
-To list a plugin on the Hub, create a pull request to [Aetherion-SDK](https://github.com/Animesh-Varma/Aetherion-SDK) (prefered) or use the [Submit a plugin](https://forms.gle/kAtqbz25WWVU88Vt9) form. To report a listed plugin, use [Report a plugin](https://forms.gle/ciwifu6R62FmUgBB7).
+To build a plugin, start with the [Aetherion-SDK README](https://github.com/Animesh-Varma/Aetherion-SDK#readme). To list a plugin on the Hub, open a pull request to [Aetherion-hub](https://github.com/Animesh-Varma/Aetherion-hub) (preferred — see the [PR template](https://github.com/Animesh-Varma/Aetherion-hub/blob/master/.github/PULL_REQUEST_TEMPLATE.md); contributors are credited on the Hub repository) or use the [Submit a plugin](https://forms.gle/kAtqbz25WWVU88Vt9) form. To report a listed plugin, use [Report a plugin](https://forms.gle/ciwifu6R62FmUgBB7).
 
 ---
 
@@ -72,14 +67,14 @@ The live-verified SDK items are re-checked daily. The workflow dispatches the ch
 
 - Your session, device keys and settings stay on your phone. There is no Aetherion server collecting them.
 - Plugin secrets are encrypted with Android Keystore, removed when you disable or uninstall the plugin, and the Logs tab hides sensitive values.
-- **Only install plugins you trust.** Plugins run in a restricted in-process Python sandbox (AST validation and runtime allowlists), not as separate OS processes. **Reviewed** on the Hub means the plugin is looked over and listed by the maintainer — it is not a security audit.
+- **Only install plugins you trust.** Plugins run in a restricted in-process Python sandbox (AST validation and runtime allowlists), not as separate OS processes. **Reviewed** on the Hub means the plugin was looked over for safety before listing. It is not a guarantee and does not prevent mistakes or negligence by plugin authors or users — always check the permissions a plugin requests and do your own diligence.
 - The platform's terms and underlying protocol can change. This is an early preview, so keep a backup of anything important and use an account you can afford to test with.
 
 ---
 
 ## Contact
 
-If you have questions, ideas, or want to help:
+Questions, ideas, or just want to say hi? I'd love to hear from you — whether it's a bug, a plugin idea, or just feedback:
 
 Email: `animesh_varma@protonmail.com`
 
