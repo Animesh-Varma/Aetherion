@@ -41,9 +41,9 @@ This repo is the front door. The actual code lives in three places:
 
 ## Screenshots
 
-| Profile (demo data) | Plugin Hub | Euterpe details | Install consent |
-|---|---|---|---|
-| <img src="https://raw.githubusercontent.com/Animesh-Varma/Aetherion-app/master/docs/screenshots/profile.png" width="220" alt="Profile screen with demo data"> | <img src="https://raw.githubusercontent.com/Animesh-Varma/Aetherion-app/master/docs/screenshots/hub.png" width="220" alt="Plugin Hub list"> | <img src="https://raw.githubusercontent.com/Animesh-Varma/Aetherion-app/master/docs/screenshots/euterpe.png" width="220" alt="Euterpe plugin details"> | <img src="https://raw.githubusercontent.com/Animesh-Varma/Aetherion-app/master/docs/screenshots/consent.png" width="220" alt="Plugin install consent permissions"> |
+| Profile (demo data) | Plugin Hub | Install consent |
+|---|---|---|
+| <img src="https://raw.githubusercontent.com/Animesh-Varma/Aetherion-app/master/docs/screenshots/profile.png" width="220" alt="Profile screen with demo data"> | <img src="https://raw.githubusercontent.com/Animesh-Varma/Aetherion-app/master/docs/screenshots/hub.png" width="220" alt="Plugin Hub list"> | <img src="https://raw.githubusercontent.com/Animesh-Varma/Aetherion-app/master/docs/screenshots/consent.png" width="220" alt="Plugin install consent permissions"> |
 
 ---
 
@@ -74,7 +74,7 @@ The live-verified SDK items are re-checked daily. The workflow dispatches the ch
 
 ## Contact
 
-Questions, ideas, or just want to say hi? I'd love to hear from you — whether it's a bug, a plugin idea, or just feedback:
+Have something to say!
 
 Email: `animesh_varma@protonmail.com`
 
