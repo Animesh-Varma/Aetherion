@@ -74,7 +74,7 @@ The live-verified SDK items are re-checked daily. The workflow dispatches the ch
 
 ## Contact
 
-Have something to say!
+Have something to say!?
 
 Email: `animesh_varma@protonmail.com`
 
