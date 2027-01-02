@@ -1,0 +1,43 @@
+name: Mirror to Codeberg
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out all branches and tags
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push branches and tags to Codeberg
+        env:
+          CODEBERG_TOKEN: ${{ secrets.CODEBERG_ANIMESH_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${CODEBERG_TOKEN:-}" ]; then
+            echo "Missing CODEBERG_ANIMESH_TOKEN secret" >&2
+            exit 1
+          fi
+          git fetch --force --prune --tags origin '+refs/heads/*:refs/remotes/origin/*'
+          REPO="${GITHUB_REPOSITORY#*/}"
+          ASKPASS="$(mktemp)"
+          trap 'rm -f "$ASKPASS"' EXIT
+          {
+            echo '#!/bin/sh'
+            echo 'case "$1" in'
+            echo '  Username*) printf "%s\n" "animesh_varma" ;;'
+            echo '  Password*) printf "%s\n" "$CODEBERG_TOKEN" ;;'
+            echo 'esac'
+          } > "$ASKPASS"
+          chmod 700 "$ASKPASS"
+          export GIT_TERMINAL_PROMPT=0
+          git -c credential.helper= -c core.askPass="$ASKPASS" push --prune --force "https://codeberg.org/animesh_varma/${REPO}.git" '+refs/remotes/origin/*:refs/heads/*' '+refs/tags/*:refs/tags/*'
