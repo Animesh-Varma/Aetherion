@@ -73,9 +73,9 @@ The live-verified SDK items are re-checked daily. The workflow dispatches the ch
 
 ---
 
-## Coming in the next version
+## Coming in v0.1.0
 
-Planned for the next preview update — details may change:
+Planned for v0.1.0 — details may change:
 
 - Two-factor authentication (2FA) account sign-in support.
 - A dynamic native warm-up engine with configurable warm-up steps and per-action compatibility rules.
@@ -94,5 +94,7 @@ Planned for the next preview update — details may change:
 Have something to say?
 
 Email: `animesh_varma@protonmail.com`
+
+Mirror: [codeberg.org/animesh_varma/Aetherion](https://codeberg.org/animesh_varma/Aetherion)
 
 **Note:** I am a high school student building this project in my spare time. This is my first real attempt at a client and plugin ecosystem, so it's an ongoing learning process — there will be mistakes and rough edges. Contributors, pull requests, plugin ideas and general advice are always more than welcome!
