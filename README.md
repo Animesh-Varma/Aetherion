@@ -84,6 +84,7 @@ Planned for the next preview update — details may change:
 - Hub-owned signing and allowlist verification for plugin metadata and bundles.
 - Support for plugin-supplied custom UI widgets.
 - "What's new" notes/messages for plugin updates.
+- App version check for plugins.
 - An IzzyOnDroid release.
 
 ---
