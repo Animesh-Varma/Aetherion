@@ -2,8 +2,8 @@
 
 **Open-source, local-first Instagram client for Android.**
 
-[![Version](https://img.shields.io/badge/Version-v0.0.1%20Preview-blue?style=flat-square)](https://github.com/Animesh-Varma/Aetherion-app/releases/tag/v0.0.1)
-![License: GPL v3](https://img.shields.io/badge/License-GPLv3-green.svg?style=flat-square)
+[![Version](https://img.shields.io/badge/Version-v0.0.1%20Preview-blue?style=flat-square)](https://github.com/Animesh-Varma/Aetherion/releases)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-green.svg?style=flat-square)](https://github.com/Animesh-Varma/Aetherion/blob/main/LICENSE)
 
 Aetherion is an Android client for Instagram, built in the open. It talks to Instagram straight from your phone and keeps your session on the device — there's no Aetherion account, no cloud backend, and no server sitting between you and the app.
 
@@ -69,6 +69,18 @@ The live-verified SDK items are re-checked daily. The workflow dispatches the ch
 - Plugin secrets are encrypted with Android Keystore, removed when you disable or uninstall the plugin, and the Logs tab hides sensitive values.
 - **Only install plugins you trust.** Plugins run in a restricted in-process Python sandbox (AST validation and runtime allowlists), not as separate OS processes. **Reviewed** on the Hub means the plugin was looked over for safety before listing. It is not a guarantee and does not prevent mistakes or negligence by plugin authors or users — always check the permissions a plugin requests and do your own diligence.
 - The platform's terms and underlying protocol can change. This is an early preview, so keep a backup of anything important and use an account you can afford to test with.
+
+---
+
+## Coming in the next version
+
+Planned for the next preview update — details may change:
+
+- Two-factor authentication (2FA) account sign-in support.
+- A dynamic native warm-up engine with configurable warm-up steps and per-action compatibility rules.
+- More live-verified SDK protocol items from the planned list.
+- Support for different licenses on plugins.
+- Hub-owned signing and allowlist verification for plugin metadata and bundles.
 
 ---
 
