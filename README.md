@@ -2,7 +2,7 @@
 
 **Open-source, local-first Instagram client for Android.**
 
-![Version](https://img.shields.io/badge/Version-v0.0.1%20Preview-blue?style=flat-square)
+[![Version](https://img.shields.io/badge/Version-v0.0.1%20Preview-blue?style=flat-square)](https://github.com/Animesh-Varma/Aetherion-app/releases/tag/v0.0.1)
 ![License: GPL v3](https://img.shields.io/badge/License-GPLv3-green.svg?style=flat-square)
 
 Aetherion is an Android client for Instagram, built in the open. It talks to Instagram straight from your phone and keeps your session on the device — there's no Aetherion account, no cloud backend, and no server sitting between you and the app.
@@ -32,7 +32,7 @@ This repo is the front door. The actual code lives in three places:
 
 ## Try it
 
-1. Download the latest signed APK from [Aetherion-app releases](https://github.com/Animesh-Varma/Aetherion-app/releases/latest).
+1. Download the signed APK from [Aetherion-app releases](https://github.com/Animesh-Varma/Aetherion-app/releases/tag/v0.0.1).
 2. Install it on an Android 10+ device.
 3. Sign in with a test account, or choose **Preview demo UI** to browse offline first.
 4. Open **Plugins → Hub**, read a plugin's permissions, and install it with consent.
