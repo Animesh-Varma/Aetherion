@@ -2,7 +2,8 @@
 
 **Open-source, local-first Instagram client for Android.**
 
-[![Version](https://img.shields.io/badge/Version-v0.0.1%20Preview-blue?style=flat-square)](https://github.com/Animesh-Varma/Aetherion/releases)
+[![Version](https://img.shields.io/badge/Version-v0.0.1%20Preview-blue?style=flat-square)](https://github.com/Animesh-Varma/Aetherion-app/releases)
+[![Download APK](https://img.shields.io/badge/Download-APK-brightgreen?style=flat-square&logo=android&logoColor=white)](https://github.com/Animesh-Varma/Aetherion-app/releases)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-green.svg?style=flat-square)](https://github.com/Animesh-Varma/Aetherion/blob/main/LICENSE)
 
 Aetherion is an Android client for Instagram, built in the open. It talks to Instagram straight from your phone and keeps your session on the device — there's no Aetherion account, no cloud backend, and no server sitting between you and the app.
@@ -24,7 +25,7 @@ This repo is the front door. The actual code lives in three places:
 
 | Repository | What it contains |
 |---|---|
-| [Aetherion-app](https://github.com/Animesh-Varma/Aetherion-app) | The Android client: profile screen, write path, plugin runtime, logs and history. |
+| [Aetherion-app](https://github.com/Animesh-Varma/Aetherion-app) | The Android client: profile screen, write path, plugin runtime and logs. |
 | [Aetherion-SDK](https://github.com/Animesh-Varma/Aetherion-SDK) | The Python SDK, plugin contract, UI schema, local plugin tools and daily availability reports. |
 | [Aetherion-hub](https://github.com/Animesh-Varma/Aetherion-hub) | Plugin manifests, bundles, READMEs, logos and the static [Hub storefront](https://animesh-varma.github.io/Aetherion-hub/). |
 
@@ -81,6 +82,9 @@ Planned for the next preview update — details may change:
 - More live-verified SDK protocol items from the planned list.
 - Support for different licenses on plugins.
 - Hub-owned signing and allowlist verification for plugin metadata and bundles.
+- Support for plugin-supplied custom UI widgets.
+- "What's new" notes/messages for plugin updates.
+- An IzzyOnDroid release.
 
 ---
 
